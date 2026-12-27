@@ -18,6 +18,7 @@ import { ageSummary } from '../../lib/ages'
 import { coordinatorGuests, type PersonAtTable } from '../../lib/coordinator'
 import { formatCOP, formatDate, formatTime, formatWeddingDate, plural } from '../../lib/format'
 import { attempt } from '../../lib/attempt'
+import { coupleNames } from '../../lib/labels'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { ErrorState, LoadingState } from '../../components/ui/Display'
 import { Textarea } from '../../components/ui/Field'
@@ -70,7 +71,7 @@ export default function CoordinatorSheetPage() {
   useEffect(() => {
     if (!s) return
     const previous = document.title
-    document.title = `Hoja del coordinador - boda ${s.partner_1_name} & ${s.partner_2_name}`
+    document.title = `Hoja del coordinador - boda ${coupleNames(s, ' & ')}`
     return () => {
       document.title = previous
     }
@@ -124,7 +125,7 @@ export default function CoordinatorSheetPage() {
         <header className="border-b-2 border-ink pb-4">
           <p className="text-xs tracking-[0.2em] text-muted uppercase">Hoja del coordinador</p>
           <h1 className="mt-1 text-4xl font-semibold">
-            {s.partner_1_name} &amp; {s.partner_2_name}
+            {coupleNames(s, ' & ')}
           </h1>
           <p className="mt-2 text-sm">
             {formatWeddingDate(s.wedding_date)}

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import { LogOut, Menu, X } from 'lucide-react'
 import { useSettings } from '../../lib/api'
 import { getCountdown } from '../../lib/countdown'
+import { coupleNames } from '../../lib/labels'
 import { useAuth } from '../../features/auth/AuthProvider'
 import { Monogram } from '../../features/auth/AuthShell'
 import { cn } from '../ui/cn'
@@ -39,7 +40,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         <Monogram className="size-11 text-base" />
         <div className="min-w-0">
           <div className="truncate font-display text-lg font-semibold">
-            {settings ? `${settings.partner_1_name} & ${settings.partner_2_name}` : 'Nuestra boda'}
+            {settings ? coupleNames(settings, ' & ') : 'Nuestra boda'}
           </div>
           {days != null && (
             <div className="text-xs text-muted">{days > 0 ? `Faltan ${days} días` : '¡Llegó el gran día!'}</div>

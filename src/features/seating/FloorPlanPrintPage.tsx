@@ -5,6 +5,7 @@ import { guestMembersApi, guestsApi, seatingTablesApi, useSettings, venueElement
 import { declinedAtTable, layoutPlan, peopleAtTable } from '../../lib/floorPlan'
 import { occupancy } from '../../lib/seating'
 import { formatWeddingDate, plural } from '../../lib/format'
+import { coupleNames } from '../../lib/labels'
 import { Button } from '../../components/ui/Button'
 import { ErrorState, LoadingState } from '../../components/ui/Display'
 import { ElementView, TableShapeView } from './PlanDrawing'
@@ -25,7 +26,7 @@ export default function FloorPlanPrintPage() {
   useEffect(() => {
     if (!s) return
     const previous = document.title
-    document.title = `Plano del salón - boda ${s.partner_1_name} & ${s.partner_2_name}`
+    document.title = `Plano del salón - boda ${coupleNames(s, ' & ')}`
     return () => {
       document.title = previous
     }
@@ -70,7 +71,7 @@ export default function FloorPlanPrintPage() {
           <div>
             <p className="text-xs tracking-[0.2em] text-muted uppercase">Plano del salón</p>
             <h1 className="mt-1 text-3xl font-semibold">
-              {s.partner_1_name} &amp; {s.partner_2_name}
+              {coupleNames(s, ' & ')}
             </h1>
           </div>
           <p className="text-sm">

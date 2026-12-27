@@ -65,6 +65,17 @@ export const taskPriority: Record<TaskPriority, Label> = {
   baja: { label: 'Baja', tone: 'neutral' },
 }
 
+type Couple = Pick<WeddingSettings, 'partner_1_name' | 'partner_2_name'>
+
+/**
+ * Los nombres de los novios juntos, con la novia primero: "Ángela y Robinson".
+ * Es el orden de la invitación y de toda la app; los campos siguen siendo
+ * novio (partner_1) y novia (partner_2), que es lo que usan las tareas.
+ */
+export function coupleNames(couple: Couple, joiner = ' y '): string {
+  return `${couple.partner_2_name}${joiner}${couple.partner_1_name}`
+}
+
 export function assigneeLabel(
   assignee: TaskAssignee,
   settings: Pick<WeddingSettings, 'partner_1_name' | 'partner_2_name'> | undefined,
