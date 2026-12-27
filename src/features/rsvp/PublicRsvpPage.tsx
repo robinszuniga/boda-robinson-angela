@@ -25,6 +25,7 @@ import { supabase } from '../../lib/supabase'
 import { safeUrl } from '../../lib/contact'
 import { formatCOP, formatDate, formatWeddingDate, todayISO } from '../../lib/format'
 import { getCountdown } from '../../lib/countdown'
+import { coupleNames } from '../../lib/labels'
 import { Button } from '../../components/ui/Button'
 import { ErrorState, LoadingState } from '../../components/ui/Display'
 import { Field, Input, Select, Textarea } from '../../components/ui/Field'
@@ -114,9 +115,9 @@ function Invitation({ data, token }: { data: RsvpView; token: string }) {
       <header className="rounded-3xl border border-white bg-white/80 px-6 py-10 text-center shadow-sm backdrop-blur">
         <p className="text-xs tracking-[0.3em] text-brand-600 uppercase">Nos casamos</p>
         <h1 className="mt-3 text-4xl leading-tight font-semibold sm:text-5xl">
-          {wedding.partner_1_name}
-          <span className="block text-3xl text-accent-400 italic sm:text-4xl">&amp;</span>
           {wedding.partner_2_name}
+          <span className="block text-3xl text-accent-400 italic sm:text-4xl">&amp;</span>
+          {wedding.partner_1_name}
         </h1>
         <div className="mx-auto mt-6 flex max-w-sm flex-col items-center gap-2 text-base">
           <p>
@@ -169,7 +170,7 @@ function Invitation({ data, token }: { data: RsvpView; token: string }) {
       )}
 
       <footer className="pb-6 text-center text-xs text-muted">
-        Con cariño, {wedding.partner_1_name} y {wedding.partner_2_name}
+        Con cariño, {coupleNames(wedding)}
       </footer>
     </>
   )

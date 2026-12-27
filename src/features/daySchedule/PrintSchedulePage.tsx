@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { scheduleApi, useSettings, vendorsApi } from '../../lib/api'
 import { formatWeddingDate } from '../../lib/format'
+import { coupleNames } from '../../lib/labels'
 import { Button } from '../../components/ui/Button'
 import { ErrorState, LoadingState } from '../../components/ui/Display'
 import { sortSchedule } from './scheduleActions'
@@ -23,7 +24,7 @@ export default function PrintSchedulePage() {
   useEffect(() => {
     if (!s) return
     const previous = document.title
-    document.title = `Cronograma boda ${s.partner_1_name} & ${s.partner_2_name}${vendor ? ` - ${vendor.name}` : ''}`
+    document.title = `Cronograma boda ${coupleNames(s, ' & ')}${vendor ? ` - ${vendor.name}` : ''}`
     return () => {
       document.title = previous
     }
@@ -53,7 +54,7 @@ export default function PrintSchedulePage() {
         <header className="mb-8 border-b-2 border-ink pb-4">
           <p className="text-xs tracking-[0.2em] text-muted uppercase">Cronograma del día</p>
           <h1 className="mt-1 text-4xl font-semibold">
-            {s.partner_1_name} &amp; {s.partner_2_name}
+            {coupleNames(s, ' & ')}
           </h1>
           <p className="mt-2 text-sm">
             {formatWeddingDate(s.wedding_date)}

@@ -1,4 +1,5 @@
 import type { GiftReceived, Guest } from '../types/database'
+import { coupleNames } from './labels'
 
 export interface ThanksRow {
   key: string
@@ -84,5 +85,5 @@ export function thankYouMessage(
   else if (giftPart) body = `Gracias por ${giftPart}. Aunque no pudiste estar, te sentimos muy cerca.`
   else body = 'Gracias por tu cariño en esta etapa tan especial para nosotros.'
 
-  return `${OPENINGS[i](row.name)} ${body} ${CLOSINGS[i]}\nCon cariño, ${couple.partner_1_name} y ${couple.partner_2_name}.`
+  return `${OPENINGS[i](row.name)} ${body} ${CLOSINGS[i]}\nCon cariño, ${coupleNames(couple)}.`
 }

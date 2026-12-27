@@ -77,6 +77,13 @@ function abrir() {
 }
 
 describe('página del invitado', () => {
+  it('pone primero el nombre de la novia: Ángela y Robinson', async () => {
+    abrir()
+    const titulo = await screen.findByRole('heading', { level: 1 })
+    expect(titulo.textContent).toBe('Ángela&Robinson')
+    expect(screen.getByText('Con cariño, Ángela y Robinson')).toBeTruthy()
+  })
+
   it('avisa a los novios que el invitado abrió su invitación', async () => {
     abrir()
     await screen.findByRole('button', { name: 'Enviar respuesta' })

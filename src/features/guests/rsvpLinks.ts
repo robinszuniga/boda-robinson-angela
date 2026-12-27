@@ -9,6 +9,7 @@ import {
   renderMessage,
   type MessageValues,
 } from '../../lib/messages'
+import { coupleNames } from '../../lib/labels'
 import type { Guest, WeddingSettings } from '../../types/database'
 
 /** Lo mínimo para armarle el link a un invitado */
@@ -24,7 +25,7 @@ type GuestForMessage = GuestLink & Pick<Guest, 'name' | 'plus_ones_allowed'>
 export function messageValues(guest: GuestForMessage, settings?: WeddingSettings): MessageValues {
   return {
     nombre: guest.name,
-    novios: settings ? `${settings.partner_1_name} y ${settings.partner_2_name}` : 'Nosotros',
+    novios: settings ? coupleNames(settings) : 'Nosotros',
     // formatWeddingDate devuelve "sábado 8 de mayo de 2027, 5:00 p. m."
     fecha: settings ? formatWeddingDate(settings.wedding_date).replace(', ', ' a las ') : '',
     lugar: settings?.venue_name ?? '',

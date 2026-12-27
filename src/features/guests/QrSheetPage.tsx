@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { guestsApi, useSettings } from '../../lib/api'
 import { safeUrl } from '../../lib/contact'
+import { coupleNames } from '../../lib/labels'
 import { Button } from '../../components/ui/Button'
 import { ErrorState, LoadingState, Segmented } from '../../components/ui/Display'
 import { Checkbox } from '../../components/ui/Field'
@@ -73,7 +74,7 @@ export default function QrSheetPage() {
             {Array.from({ length: 6 }, (_, i) => (
               <div key={i} className="flex break-inside-avoid flex-col items-center gap-3 rounded-2xl border border-line p-6 text-center">
                 <p className="text-xs tracking-[0.25em] text-muted uppercase">
-                  {s.partner_1_name} &amp; {s.partner_2_name}
+                  {coupleNames(s, ' & ')}
                 </p>
                 <p className="font-display text-2xl font-semibold">Comparte tus fotos</p>
                 <QrCode value={album} label="QR del álbum de fotos" className="w-44" />

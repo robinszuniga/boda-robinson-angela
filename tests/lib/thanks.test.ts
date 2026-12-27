@@ -48,7 +48,7 @@ describe('thankYouMessage', () => {
     const msg = thankYouMessage({ name: 'Tía Marta', attended: true, received: [received({ description: 'Juego de ollas' })] }, couple)
     expect(msg).toContain('¡Hola, Tía Marta!')
     expect(msg).toContain('Gracias por acompañarnos en nuestra boda y por tu detalle (Juego de ollas).')
-    expect(msg).toContain('Con cariño, Robinson y Ángela.')
+    expect(msg).toContain('Con cariño, Ángela y Robinson.')
   })
 
   it('no menciona montos de sobres', () => {

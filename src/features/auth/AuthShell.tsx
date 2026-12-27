@@ -21,7 +21,7 @@ export function Monogram({ className = '' }: { className?: string }) {
       aria-hidden
       className={`flex items-center justify-center rounded-full border border-brand-200 bg-white font-display text-brand-700 italic shadow-sm ${className}`}
     >
-      R<span className="px-0.5 text-accent-400">&amp;</span>Á
+      Á<span className="px-0.5 text-accent-400">&amp;</span>R
     </div>
   )
 }

@@ -96,7 +96,7 @@ export default function DashboardPage() {
           <div>
             <p className="text-sm font-medium tracking-wide text-brand-600 uppercase">Nuestra boda</p>
             <h1 className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">
-              {s.partner_1_name} <span className="text-accent-400 italic">&amp;</span> {s.partner_2_name}
+              {s.partner_2_name} <span className="text-accent-400 italic">&amp;</span> {s.partner_1_name}
             </h1>
             <p className="mt-3 flex items-center gap-2 text-sm text-muted">
               <CalendarDays className="size-4" /> {formatWeddingDate(s.wedding_date)}

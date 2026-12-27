@@ -1,4 +1,4 @@
-# Nuestra boda · Robinson & Ángela
+# Nuestra boda · Ángela & Robinson
 
 App web para planear la boda (mayo 2027): presupuesto, proveedores, comparador, invitados con RSVP público, mesas, tareas, cronograma del día, documentos, mesa de regalos y agradecimientos. Es para uso personal de los dos novios.
 
@@ -83,16 +83,20 @@ Los links se crean en TinyURL con un alias derivado del token, así que se puede
 regenerar y volver a guardar sin depender de una lista:
 
 ```
-alias  = BodaRobinsonAngela-<primeros 8 del rsvp_token>
+alias  = BodaAngelaRobinson-<primeros 8 del rsvp_token>
 destino= https://robinszuniga.github.io/boda-robinson-angela/rsvp/<rsvp_token>
 ```
+
+Los primeros links se hicieron como `BodaRobinsonAngela-…`: siguen funcionando (llevan
+al mismo destino), pero desde diciembre de 2026 todos los invitados tienen el nuevo
+`BodaAngelaRobinson-…`, con el nombre de la novia primero como en el resto de la app.
 
 Para crear los que falten: `https://tinyurl.com/api-create.php?url=<destino>&alias=<alias>`
 (no necesita cuenta). Y para guardarlos, en el SQL Editor de Supabase:
 
 ```sql
 update public.guests
-set short_url = 'https://tinyurl.com/BodaRobinsonAngela-' || left(rsvp_token, 8)
+set short_url = 'https://tinyurl.com/BodaAngelaRobinson-' || left(rsvp_token, 8)
 where short_url is null;
 ```
 

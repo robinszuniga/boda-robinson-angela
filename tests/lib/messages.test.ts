@@ -10,7 +10,7 @@ import {
 
 const values: MessageValues = {
   nombre: 'Tía Marta',
-  novios: 'Robinson y Ángela',
+  novios: 'Ángela y Robinson',
   fecha: 'sábado 8 de mayo de 2027 a las 5:00 p. m.',
   lugar: 'Casa Sotillo',
   link: 'https://ejemplo.co/rsvp/abc',
@@ -21,7 +21,7 @@ const values: MessageValues = {
 describe('renderMessage', () => {
   it('reemplaza los campos de la plantilla por defecto', () => {
     expect(renderMessage(DEFAULT_INVITATION, values)).toBe(
-      '¡Hola, Tía Marta!\nRobinson y Ángela queremos invitarte a nuestra boda el sábado 8 de mayo de 2027 a las 5:00 p. m.\nTu invitación es para 2 personas.\nConfirma tu asistencia aquí: https://ejemplo.co/rsvp/abc',
+      '¡Hola, Tía Marta!\nÁngela y Robinson queremos invitarte a nuestra boda el sábado 8 de mayo de 2027 a las 5:00 p. m.\nTu invitación es para 2 personas.\nConfirma tu asistencia aquí: https://ejemplo.co/rsvp/abc',
     )
     expect(renderMessage(DEFAULT_REMINDER, values)).toContain('¡Hola, Tía Marta!')
   })
